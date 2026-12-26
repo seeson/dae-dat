@@ -1,0 +1,101 @@
+name: build-merged-dats
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-merged-dats
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout dat repo
+        uses: actions/checkout@v4
+
+      - name: Checkout source rules
+        uses: actions/checkout@v4
+        with:
+          repository: seeson/Custom_OpenClash_Rules
+          ref: main
+          path: upstream
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache-dependency-path: merge/go.sum
+
+      - name: Tidy Go modules
+        working-directory: merge
+        run: go mod tidy
+
+      - name: Download Loyalsoldier dats
+        run: |
+          set -euo pipefail
+          mkdir -p upstream-dat
+          curl -fL --retry 3 --retry-delay 2 \
+            -o upstream-dat/geosite.dat \
+            https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat
+          curl -fL --retry 3 --retry-delay 2 \
+            -o upstream-dat/geoip.dat \
+            https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat
+
+      - name: Merge custom categories
+        working-directory: merge
+        run: |
+          set -euo pipefail
+          source_sha=$(git -C ../upstream rev-parse HEAD)
+          go run . \
+            -geosite-in ../upstream-dat/geosite.dat \
+            -geoip-in ../upstream-dat/geoip.dat \
+            -lists-dir ../upstream/rule \
+            -out-dir ../out \
+            -source-repo seeson/Custom_OpenClash_Rules \
+            -source-sha "$source_sha"
+
+      - name: Install dae
+        run: |
+          set -euo pipefail
+          curl -fL -o /tmp/dae.tar.xz \
+            https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.tar.xz
+          tar -xf /tmp/dae.tar.xz -C /tmp
+          install -m 755 /tmp/usr/bin/dae /tmp/dae
+          /tmp/dae --version
+
+      - name: Validate merged dats with dae
+        run: |
+          set -euo pipefail
+          cp merged-validate.dae out/validate.dae
+          chmod 600 out/validate.dae
+          DAE_LOCATION_ASSET="$PWD/out" /tmp/dae validate -c out/validate.dae
+
+      - name: Publish release branch
+        run: |
+          set -euo pipefail
+          rm -rf release
+          mkdir release
+          cp out/geosite.dat out/geoip.dat out/manifest.json out/sha256sums.txt \
+             out/geosite.dat.sha256sum out/geoip.dat.sha256sum release/
+          cp ../upstream/LICENSE release/LICENSE-dat
+          cp THIRD_PARTY_NOTICES.md release/THIRD_PARTY_NOTICES.md
+          cd release
+          git init -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "release: merged dats from ${GITHUB_SHA}"
+          git push -f origin release
+
+      - name: Purge jsDelivr cache
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/seeson/dae-dat@release/geosite.dat" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/seeson/dae-dat@release/geoip.dat" || true

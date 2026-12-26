@@ -1,0 +1,27 @@
+global {
+    log_level: info
+    disable_waiting_network: true
+}
+
+group {
+    proxy {
+        policy: min
+    }
+}
+
+routing {
+    domain(geosite:CUSTOM-DIRECT) -> direct
+    dip(geoip:CUSTOM-DIRECT) -> direct
+
+    domain(geosite:CUSTOM-PROXY) -> proxy
+    dip(geoip:CUSTOM-PROXY) -> proxy
+
+    domain(geosite:CUSTOM-GAME) -> proxy
+    domain(geosite:CUSTOM-UNLOCK) -> proxy
+    dip(geoip:CUSTOM-UNLOCK) -> proxy
+
+    domain(geosite:cn) -> direct
+    dip(geoip:cn) -> direct
+
+    fallback: proxy
+}
