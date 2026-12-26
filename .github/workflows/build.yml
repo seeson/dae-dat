@@ -65,18 +65,28 @@ jobs:
       - name: Install dae
         run: |
           set -euo pipefail
-          curl -fL -o /tmp/dae.tar.xz \
-            https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.tar.xz
-          tar -xf /tmp/dae.tar.xz -C /tmp
-          install -m 755 /tmp/usr/bin/dae /tmp/dae
-          /tmp/dae --version
+          mkdir -p "$RUNNER_TEMP/dae"
+          url="https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.tar.xz"
+          for attempt in 1 2 3; do
+            if curl -fL --retry 3 --retry-delay 2 --retry-all-errors \
+                -o "$RUNNER_TEMP/dae/dae.tar.xz" "$url"; then
+              break
+            fi
+            echo "download attempt $attempt failed" >&2
+            sleep 2
+          done
+          ls -l "$RUNNER_TEMP/dae/dae.tar.xz"
+          tar -xJf "$RUNNER_TEMP/dae/dae.tar.xz" -C "$RUNNER_TEMP/dae"
+          test -x "$RUNNER_TEMP/dae/usr/bin/dae"
+          install -m 755 "$RUNNER_TEMP/dae/usr/bin/dae" "$RUNNER_TEMP/dae/dae"
+          "$RUNNER_TEMP/dae/dae" --version
 
       - name: Validate merged dats with dae
         run: |
           set -euo pipefail
           cp merged-validate.dae out/validate.dae
           chmod 600 out/validate.dae
-          DAE_LOCATION_ASSET="$PWD/out" /tmp/dae validate -c out/validate.dae
+          DAE_LOCATION_ASSET="$PWD/out" "$RUNNER_TEMP/dae/dae" validate -c out/validate.dae
 
       - name: Publish release branch
         run: |
