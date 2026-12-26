@@ -18,10 +18,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout dat repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout source rules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: seeson/Custom_OpenClash_Rules
           ref: main
@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 1
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version: "1.26"
           cache-dependency-path: merge/go.sum
@@ -103,6 +103,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -m "release: merged dats from ${GITHUB_SHA}"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
           git push -f origin release
 
       - name: Purge jsDelivr cache
