@@ -95,7 +95,7 @@ jobs:
           mkdir release
           cp out/geosite.dat out/geoip.dat out/manifest.json out/sha256sums.txt \
              out/geosite.dat.sha256sum out/geoip.dat.sha256sum release/
-          cp ../upstream/LICENSE release/LICENSE-dat
+          cp LICENSE-dat release/LICENSE-dat
           cp THIRD_PARTY_NOTICES.md release/THIRD_PARTY_NOTICES.md
           cd release
           git init -b release
