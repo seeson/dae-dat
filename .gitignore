@@ -1,3 +1,4 @@
 out/
+merge/dae-dat-merge
 *.log
 .DS_Store

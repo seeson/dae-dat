@@ -1,0 +1,68 @@
+[
+  {
+    "code": "EXTRA-ADBLOCK",
+    "url": "https://gh-proxy.org/https://github.com/666OS/rules/raw/release/mihomo/domain/Tracking.mrs",
+    "format": "mrs",
+    "behavior": "domain"
+  },
+  {
+    "code": "EXTRA-ADBLOCK",
+    "url": "https://gh-proxy.org/https://github.com/666OS/rules/raw/release/mihomo/domain/Advertising.mrs",
+    "format": "mrs",
+    "behavior": "domain"
+  },
+  {
+    "code": "EXTRA-ADBLOCK",
+    "url": "https://gh-proxy.org/https://github.com/DustinWin/ruleset_geodata/raw/refs/heads/mihomo-ruleset/ads.mrs",
+    "format": "mrs",
+    "behavior": "domain"
+  },
+  {
+    "code": "EXTRA-ADBLOCK",
+    "url": "https://gh-proxy.org/https://github.com/666OS/rules/raw/release/mihomo/ip/Advertising.mrs",
+    "format": "mrs",
+    "behavior": "ipcidr"
+  },
+  {
+    "code": "EXTRA-HDDOLBY",
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/seeson/Custom_OpenClash_Rules/main/rule/hddolby_Classical.yaml",
+    "format": "yaml",
+    "behavior": "mixed"
+  },
+  {
+    "code": "EXTRA-LOCATIONDKS",
+    "url": "https://gh-proxy.org/https://github.com/666OS/rules/raw/release/mihomo/domain/LocationDKS.mrs",
+    "format": "mrs",
+    "behavior": "domain"
+  },
+  {
+    "code": "EXTRA-XPTV",
+    "url": "https://gh-proxy.org/https://github.com/666OS/rules/raw/release/mihomo/domain/XPTV.mrs",
+    "format": "mrs",
+    "behavior": "domain"
+  },
+  {
+    "code": "EXTRA-XPTV",
+    "url": "https://gh-proxy.org/https://github.com/666OS/rules/raw/release/mihomo/ip/XPTV.mrs",
+    "format": "mrs",
+    "behavior": "ipcidr"
+  },
+  {
+    "code": "EXTRA-STEAMCDN",
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/seeson/Custom_OpenClash_Rules/main/rule/Steam_CDN_Classical.yaml",
+    "format": "yaml",
+    "behavior": "mixed"
+  },
+  {
+    "code": "EXTRA-PRIVATETRACKER",
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrivateTracker/PrivateTracker_No_Resolve.yaml",
+    "format": "yaml",
+    "behavior": "mixed"
+  },
+  {
+    "code": "EXTRA-WECHAT",
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat_No_Resolve.yaml",
+    "format": "yaml",
+    "behavior": "mixed"
+  }
+]

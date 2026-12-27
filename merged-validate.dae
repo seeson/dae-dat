@@ -20,6 +20,24 @@ routing {
     domain(geosite:CUSTOM-UNLOCK) -> proxy
     dip(geoip:CUSTOM-UNLOCK) -> proxy
 
+    domain(geosite:EXTRA-ADBLOCK) -> direct
+    dip(geoip:EXTRA-ADBLOCK) -> direct
+
+    domain(geosite:EXTRA-HDDOLBY) -> direct
+    dip(geoip:EXTRA-HDDOLBY) -> direct
+
+    domain(geosite:EXTRA-LOCATIONDKS) -> direct
+    domain(geosite:EXTRA-PRIVATETRACKER) -> direct
+    dip(geoip:EXTRA-PRIVATETRACKER) -> direct
+
+    domain(geosite:EXTRA-STEAMCDN) -> direct
+    dip(geoip:EXTRA-STEAMCDN) -> direct
+
+    domain(geosite:EXTRA-WECHAT) -> direct
+
+    domain(geosite:EXTRA-XPTV) -> direct
+    dip(geoip:EXTRA-XPTV) -> direct
+
     domain(geosite:cn) -> direct
     dip(geoip:cn) -> direct
 

@@ -49,7 +49,32 @@ jobs:
             -o upstream-dat/geoip.dat \
             https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat
 
-      - name: Merge custom categories
+      - name: Download mihomo
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mihomo"
+          url="https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-v1.19.36.gz"
+          for attempt in 1 2 3; do
+            if curl -fL --retry 3 --retry-delay 2 --retry-all-errors \
+                -o "$RUNNER_TEMP/mihomo/mihomo.gz" "$url"; then
+              break
+            fi
+            echo "download attempt $attempt failed" >&2
+            sleep 2
+          done
+          gzip -dc "$RUNNER_TEMP/mihomo/mihomo.gz" > "$RUNNER_TEMP/mihomo/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo/mihomo"
+          "$RUNNER_TEMP/mihomo/mihomo" -v
+
+      - name: Fetch extra rule sets
+        run: |
+          set -euo pipefail
+          python3 tools/fetch_extra.py \
+            --manifest rules/extra-rules.json \
+            --out "$RUNNER_TEMP/extra" \
+            --mihomo "$RUNNER_TEMP/mihomo/mihomo"
+
+      - name: Merge custom and extra rule sets
         working-directory: merge
         run: |
           set -euo pipefail
@@ -58,6 +83,7 @@ jobs:
             -geosite-in ../upstream-dat/geosite.dat \
             -geoip-in ../upstream-dat/geoip.dat \
             -lists-dir ../upstream/rule \
+            -extra-dir "$RUNNER_TEMP/extra" \
             -out-dir ../out \
             -source-repo seeson/Custom_OpenClash_Rules \
             -source-sha "$source_sha"

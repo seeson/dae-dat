@@ -238,6 +238,7 @@ func main() {
 	geositeIn := flag.String("geosite-in", "", "upstream Loyalsoldier geosite.dat")
 	geoipIn := flag.String("geoip-in", "", "upstream Loyalsoldier geoip.dat")
 	listsDir := flag.String("lists-dir", "", "directory containing Custom_Direct.list, etc.")
+	extraDir := flag.String("extra-dir", "", "optional directory containing EXTRA-*.list rule sets")
 	outDir := flag.String("out-dir", "", "output directory")
 	sourceRepo := flag.String("source-repo", "", "source repository label")
 	sourceSHA := flag.String("source-sha", "", "source commit")
@@ -276,6 +277,31 @@ func main() {
 		})
 	}
 	checkOverlap(cats)
+
+	if *extraDir != "" {
+		entries, err := os.ReadDir(*extraDir)
+		if err != nil {
+			fail("read extra rules dir: %v", err)
+		}
+		for _, entry := range entries {
+			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".list") {
+				continue
+			}
+			code := strings.TrimSuffix(entry.Name(), ".list")
+			path := filepath.Join(*extraDir, entry.Name())
+			domains, ips, ports, err := parseList(path)
+			if err != nil {
+				fail("%v", err)
+			}
+			cats = append(cats, category{
+				code:    code,
+				source:  entry.Name(),
+				domains: dedupDomains(domains),
+				ips:     dedupeIPs(ips),
+				ports:   ports,
+			})
+		}
+	}
 
 	upstreamGeosite, err := os.ReadFile(*geositeIn)
 	if err != nil {

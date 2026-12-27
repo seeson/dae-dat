@@ -60,6 +60,24 @@ Replace `proxy` with your own group name. Put the custom rules before broad `geo
 
 The new repo should be public if honk is going to auto-update these files; honk's geodata URL mechanism is not a private-repo authenticated URL. If the repo must stay private, host the two dats on a public static location or update them manually.
 
+## Extra rule sets
+
+The workflow also fetches the Clash rule providers listed in `rules/extra-rules.json`, converts MRS files with mihomo, normalizes YAML/text lists, and merges them as extra codes:
+
+| Code | Sources | Used for |
+|---|---|---|
+| `EXTRA-ADBLOCK` | 666OS Tracking/Advertising, DustinWin `ads`, Advertising IP | ad blocking |
+| `EXTRA-HDDOLBY` | `hddolby_Classical.yaml` | Hddolby direct |
+| `EXTRA-LOCATIONDKS` | 666OS `LocationDKS.mrs` | 抖快书定位 |
+| `EXTRA-XPTV` | 666OS `XPTV.mrs` + `XPTV.mrs` IP | XPTV direct |
+| `EXTRA-STEAMCDN` | `Steam_CDN_Classical.yaml` | Steam CDN direct |
+| `EXTRA-PRIVATETRACKER` | blackmatrix7 PrivateTracker | PT direct |
+| `EXTRA-WECHAT` | blackmatrix7 WeChat | WeChat direct |
+
+`EXTRA-WECHAT` keeps its domain entries; its single `IP-ASN,132203` entry is skipped because the V2Ray dat format has no ASN category. If that one IP range matters, add it as a normal IP-CIDR list or extend the merge tool.
+
+The extra lists are combined by code and appended to the upstream dats; they are not independent dat files. See `THIRD_PARTY_NOTICES.md` for source licenses.
+
 ## License
 
 The build scripts, workflow, and original source files in this repository are licensed under the MIT + No Capture License (MITNC-1.1); see `LICENSE`.
