@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source": "seeson/Custom_OpenClash_Rules@808aa83029a424b29a26b69899862ea6af743a48",
+  "generated_at": "2027-01-02T02:22:26Z",
+  "upstream_sha256": {
+    "geoip.dat": "3886f20a9b8bc0f3e0eddac56b400f6d2a8ea1b31a2537d59e9872ae7826070d",
+    "geosite.dat": "6f3a7d722ac6f4f4b61acc68184cde8c098566f9c9928f20dfd4e36414f4ab33"
+  },
+  "output_sha256": {
+    "geoip.dat": "4873d05f69c86ee70b5771362ee81d565ce0ae74278725e8351b4d791fd314ab",
+    "geosite.dat": "8ee91197755c523561be080083fce6780c8bd94a4da09bd01efc8e61a1f6f890"
+  },
+  "categories": [
+    {
+      "code": "CUSTOM-DIRECT",
+      "source": "Custom_Direct.list",
+      "domains": 1655,
+      "ips": 198,
+      "ports": 2
+    },
+    {
+      "code": "CUSTOM-GAME",
+      "source": "Custom_Game.list",
+      "domains": 7,
+      "ips": 0,
+      "ports": 0
+    },
+    {
+      "code": "CUSTOM-PROXY",
+      "source": "Custom_Proxy.list",
+      "domains": 30,
+      "ips": 1,
+      "ports": 0
+    },
+    {
+      "code": "CUSTOM-UNLOCK",
+      "source": "Custom_Unlock.list",
+      "domains": 8,
+      "ips": 4,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-ADBLOCK",
+      "source": "EXTRA-ADBLOCK.list",
+      "domains": 109497,
+      "ips": 4,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-HDDOLBY",
+      "source": "EXTRA-HDDOLBY.list",
+      "domains": 1,
+      "ips": 2,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-LOCATIONDKS",
+      "source": "EXTRA-LOCATIONDKS.list",
+      "domains": 5,
+      "ips": 0,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-PRIVATETRACKER",
+      "source": "EXTRA-PRIVATETRACKER.list",
+      "domains": 245,
+      "ips": 3,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-STEAMCDN",
+      "source": "EXTRA-STEAMCDN.list",
+      "domains": 3,
+      "ips": 23,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-WECHAT",
+      "source": "EXTRA-WECHAT.list",
+      "domains": 30,
+      "ips": 0,
+      "ports": 0
+    },
+    {
+      "code": "EXTRA-XPTV",
+      "source": "EXTRA-XPTV.list",
+      "domains": 332,
+      "ips": 18,
+      "ports": 0
+    }
+  ],
+  "excluded_ports": [
+    "SRC-PORT,41641",
+    "DST-PORT,7844"
+  ]
+}
